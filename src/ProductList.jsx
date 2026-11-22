@@ -266,6 +266,10 @@ function ProductList({ onHomeClick }) {
             [index.name]: true,
         }));
     };
+
+    const calculateTotalQuantity = () => {
+        return CartItems ? CartItems.reduce((total,item) => total + item.quantity, 0) : 0;};
+    }
     return (
         <div>
             <div className="navbar" style={styleObj}>
