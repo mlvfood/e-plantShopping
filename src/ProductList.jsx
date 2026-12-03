@@ -4,7 +4,10 @@ import CartItem from './CartItem';
 import { addItem } from './CartSlice';
 import { produce } from 'immer';
 
+import { useDispatch } from 'react-redux';
+
 function ProductList({ onHomeClick }) {
+    const dispatch = useDispatch();
     const [showCart, setShowCart] = useState(false);
     const [showPlants, setShowPlants] = useState(false); // State to control the visibility of the About Us page
     const [addedToCart,setAddedToCart] = useState({});
@@ -262,8 +265,8 @@ function ProductList({ onHomeClick }) {
 
         setAddedToCart((prevState) => ({
             ...prevState,
-            [product.name]: true,
-            //[index.name]: true,
+            //[product.name]: true,
+            [index.name]: true,
         }));
     };
 
@@ -313,7 +316,7 @@ function ProductList({ onHomeClick }) {
                             <button
                                 className="product-button"
                                 onClick={() => handleAddToCart(plant)} // Handle adding plant to cart
-                                //disabled= {addedToCart[plant]}
+                                disabled= {addedToCart[plant]}
                             >
                                 Add to Cart
                             </button>
