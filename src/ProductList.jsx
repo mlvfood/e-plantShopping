@@ -315,7 +315,8 @@ function ProductList({ onHomeClick }) {
                                 <button
                                     className="product-button"
                                     onClick={() => handleAddToCart(plant)} // Handle adding plant to cart
-                                    
+                                    //disabled = {addedToCart}
+                                    disabled= {Boolean(addedToCart[plant.name])}
                                 >
                                     {/*disabled= {Boolean(addedToCart[plant.name])}*/}
                                     {/*Add to Cart */}
