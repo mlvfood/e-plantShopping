@@ -27,7 +27,7 @@ const CartItem = ({ onContinueShopping }) => {
 
 const handleIncrement = (item) => {
     //if(item){
-       dispatch(updateQuantity({name: item.name, quantity: item.quantity + 1}));
+       dispatch(updateQuantity({name: item.name, quantity: item.quantity+1}));
     //}
   };
 
@@ -38,6 +38,7 @@ const handleIncrement = (item) => {
     }
     else {
         dispatch(removeItem(item.name));
+        
     }
   };
 
