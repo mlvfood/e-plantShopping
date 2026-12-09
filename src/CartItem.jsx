@@ -25,15 +25,16 @@ const CartItem = ({ onContinueShopping }) => {
 };
 
 
-  const handleIncrement = (item) => {
-    if(item){
-       dispatch(updateQuantity({name: item.name, quantity: item.quantity++}));
-    }
+const handleIncrement = (item) => {
+    //if(item){
+       dispatch(updateQuantity({name: item.name, quantity: item.quantity + 1}));
+    //}
   };
 
   const handleDecrement = (item) => {
-    if(item && item.quantity>1){
-        dispatch(updateQuantity({name: item.name, quantity: item.quantity--}));
+    //if(item && item.quantity>1){
+    if(item.quantity>1){
+        dispatch(updateQuantity({name: item.name, quantity: item.quantity - 1}));
     }
     else {
         dispatch(removeItem(item.name));
