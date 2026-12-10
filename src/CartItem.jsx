@@ -38,12 +38,15 @@ const handleIncrement = (item) => {
     }
     else {
         dispatch(removeItem(item.name));
+        //[item.name] = false
         
     }
   };
 
   const handleRemove = (item) => {
     dispatch(removeItem(item.name));
+    
+    //[item.name] = false
   };
 
   // Calculate total cost based on quantity for an item
