@@ -24,7 +24,6 @@ const CartItem = ({ onContinueShopping }, {onCheckout}) => {
   //alert('Functionality to be added for future reference');
   alert('Coming Soon');
   onCheckout(e);
-  onCon
 };
 
 
