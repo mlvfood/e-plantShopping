@@ -4,7 +4,6 @@ import CartItem from './CartItem';
 import { addItem } from './CartSlice';
 import { produce } from 'immer';
 
-
 import { useSelector, useDispatch } from 'react-redux';
 
 function ProductList({ onHomeClick }) {
@@ -220,6 +219,7 @@ function ProductList({ onHomeClick }) {
             ]
         }
     ];
+
     const styleObj = {
         backgroundColor: '#4CAF50',
         color: '#fff!important',
@@ -343,6 +343,7 @@ function ProductList({ onHomeClick }) {
                                     className="product-button"
                                     //className= {addedToCart[plant.name] ? "added-to-cart" : "product-button"}
                                     onClick={() => handleAddToCart(plant)} // Handle adding plant to cart
+                                    //disabled = {false}
                                     disabled = {addedToCart[plant.name]}
                                     //className= {addedToCart[plant.name] ? "added-to-cart" : "product-button"}
                                     //disabled= {Boolean(addedToCart[plant.name])}
