@@ -21,34 +21,26 @@ const CartItem = ({ onContinueShopping }, {onCheckout}) => {
   };
 
   const handleCheckoutShopping = (e) => {
-  //alert('Functionality to be added for future reference');
   alert('Coming Soon');
   onCheckout(e);
 };
 
 
 const handleIncrement = (item) => {
-    //if(item){
        dispatch(updateQuantity({name: item.name, quantity: item.quantity+1}));
-    //}
   };
 
   const handleDecrement = (item) => {
-    //if(item && item.quantity>1){
     if(item.quantity>1){
         dispatch(updateQuantity({name: item.name, quantity: item.quantity - 1}));
     }
     else {
         dispatch(removeItem(item.name));
-        //[item.name] = false
-        
     }
   };
 
   const handleRemove = (item) => {
     dispatch(removeItem(item.name));
-    
-    //[item.name] = false
   };
 
   // Calculate total cost based on quantity for an item
