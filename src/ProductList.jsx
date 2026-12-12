@@ -12,6 +12,8 @@ function ProductList({ onHomeClick }) {
     const [showPlants, setShowPlants] = useState(false); // State to control the visibility of the About Us page
     const [addedToCart,setAddedToCart] = useState({});
 
+    const CartItems = useSelector(state => state.cart.items);
+
     const plantsArray = [
         {
             category: "Air Purifying Plants",
@@ -276,7 +278,7 @@ function ProductList({ onHomeClick }) {
     };
 
     const calculateTotalQuantity = () => {
-        const CartItems = useSelector(state => state.cart.items);
+        //const CartItems = useSelector(state => state.cart.items);
         //let totalitems = CartItems ? CartItems.reduce((total,item) => total + item.quantity, 0) : 0;
         //return totalitems;
         return CartItems ? CartItems.reduce((total,item) => total + item.quantity, 0) : 0;
@@ -343,14 +345,15 @@ function ProductList({ onHomeClick }) {
                                     className="product-button"
                                     //className= {addedToCart[plant.name] ? "added-to-cart" : "product-button"}
                                     onClick={() => handleAddToCart(plant)} // Handle adding plant to cart
-                                    //disabled = {false}
-                                    disabled = {addedToCart[plant.name]}
+                                    disabled = {CartItems.some(item => item.name === plant.name)}
+                                    //disabled = {addedToCart[plant.name]}
                                     //className= {addedToCart[plant.name] ? "added-to-cart" : "product-button"}
                                     //disabled= {Boolean(addedToCart[plant.name])}
                                 >
                                     {/*disabled= {Boolean(addedToCart[plant.name])}*/}
                                     {/*Add to Cart */}
-                                    {addedToCart[plant.name] ? "Added to Cart" : "Add to Cart"}
+                                    {/*{addedToCart[plant.name] ? "Added to Cart" : "Add to Cart"} */}
+                                    {CartItems.some(item => item.name === plant.name) ? "Added to Cart" : "Add to Cart"}
                                 </button>
                                 </div>
                             ))}
